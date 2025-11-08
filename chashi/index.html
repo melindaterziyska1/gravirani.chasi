@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Поръчка на гравирана чаша — Quiz → Поръчка</title>
+  <style>
+    :root{
+      --bg:#fafafa;--card:#ffffff;--ink:#111;--ink-2:#444;--muted:#888;--primary:#0b8f6a;--primary-2:#087458;--error:#c82121;--ok:#0a7a46;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif}
+    .wrap{max-width:880px;margin:24px auto;padding:20px}
+    .card{background:var(--card);border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:22px}
+    h1{font-size:24px;margin:0 0 6px}
+    .muted{color:var(--ink-2)}
+    .price{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .price .tag{background:#e7f6f0;color:var(--primary);border:1px solid #cfece2;padding:6px 10px;border-radius:999px;font-weight:600}
+    .steps{display:grid;gap:18px;margin-top:18px}
+    .step{border:1px solid #eee;border-radius:14px;padding:16px}
+    .step h2{font-size:18px;margin:0 0 8px}
+    .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    label.opt{border:1px solid #e5e5e5;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:#fff}
+    label.opt:hover{border-color:#d6d6d6}
+    .opt input{margin-top:2px}
+    .grid-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:8px}
+    .variant{border:1px solid #e5e5e5;border-radius:12px;padding:10px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+    .variant.selected{outline:2px solid var(--primary);border-color:transparent}
+    .variant img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#f3f3f3}
+    .variant .caption{font-size:14px;color:var(--ink-2)}
+    .inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .field{display:grid;gap:6px;margin:8px 0}
+    .field input,.field textarea,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font:inherit}
+    .hint{font-size:13px;color:var(--muted)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:640px){.row{grid-template-columns:1fr}}
+    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+    button{appearance:none;border:none;background:var(--primary);color:white;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    button.secondary{background:#f0f1f3;color:#222}
+    .summary{background:#fbfbfb;border:1px dashed #ddd;border-radius:12px;padding:12px}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:#f3f7ff;border:1px solid #dfe8ff;color:#1b3a8f;padding:4px 8px;border-radius:999px;font-size:12px}
+    .req{color:var(--error)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Гравирани чаши — бърза поръчка</h1>
+      <p class="muted">Отговорете на няколко въпроса, изберете дизайн и изпратете поръчката. <span class="badge">Безплатна доставка с Еконт</span></p>
+      <div class="price">
+        <div class="tag">50 лв / 1 бр.</div>
+      </div>
+
+      <script>
+        const CATALOG = {
+          vino: [
+            { src: "", title: "Вариант 1" },
+            { src: "", title: "Вариант 2" },
+            { src: "", title: "Вариант 3" },
+          ],
+          double: [
+            { src: "", title: "Вариант 1" },
+            { src: "", title: "Вариант 2" },
+            { src: "", title: "Вариант 3" },
+          ],
+          voda: [
+            { src: "", title: "Вариант 1" },
+            { src: "", title: "Вариант 2" },
+            { src: "", title: "Вариант 3" },
+          ],
+          whisky: [
+            { src: "", title: "Вариант 1" },
+            { src: "", title: "Вариант 2" },
+            { src: "", title: "Вариант 3" },
+          ],
+          vodka: [
+            { src: "", title: "Вариант 1" },
+            { src: "", title: "Вариант 2" },
+            { src: "", title: "Вариант 3" },
+          ],
+          coffee: [
+            { src: "", title: "Вариант 1" },
+            { src: "", title: "Вариант 2" },
+            { src: "", title: "Вариант 3" },
+          ],
+        };
+      </script>
+
+      <div class="steps">
+        <div class="step" id="step1">
+          <h2>1) Каква чаша желаете? <span class="req">*</span></h2>
+          <div class="options">
+            <label class="opt"><input type="radio" name="cupType" value="vino" required> <span>Чаша за вино</span></label>
+            <label class="opt"><input type="radio" name="cupType" value="double"> <span>Чаша за двойки</span></label>
+            <label class="opt"><input type="radio" name="cupType" value="voda"> <span>Чаша за вода</span></label>
+            <label class="opt"><input type="radio" name="cupType" value="whisky"> <span>Чаша за уиски</span></label>
+            <label class="opt"><input type="radio" name="cupType" value="vodka"> <span>Чаша за водка</span></label>
+            <label class="opt"><input type="radio" name="cupType" value="coffee"> <span>Чаша за кафе</span></label>
+          </div>
+          <div class="actions">
+            <button type="button" id="toStep2">Продължи</button>
+          </div>
+        </div>
+
+        <div class="step" id="step2" style="display:none">
+          <h2>2) Изберете дизайн/форма (3 варианта)</h2>
+          <p class="hint">Щракнете върху предпочитания вариант.</p>
+          <div class="grid-variants" id="variantsGrid"></div>
+          <div class="actions">
+            <button type="button" class="secondary" id="back1">Назад</button>
+            <button type="button" id="toStep3" disabled>Продължи</button>
+          </div>
+        </div>
+
+        <div class="step" id="step3" style="display:none">
+          <h2>3) Искате ли да добавите/промените текст?</h2>
+          <div class="inline">
+            <label class="opt"><input type="radio" name="wantText" value="no" checked> <span>Не</span></label>
+            <label class="opt"><input type="radio" name="wantText" value="yes"> <span>Да</span></label>
+          </div>
+          <div class="field" id="textField" style="display:none">
+            <label for="customText">Текст (до 30 символа)</label>
+            <input id="customText" maxlength="30" placeholder="Пример: За Мария с любов" />
+            <div class="hint">Може да оставите празно.</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="back2">Назад</button>
+            <button type="button" id="toStep4">Продължи</button>
+          </div>
+        </div>
+
+        <div class="step" id="step4" style="display:none">
+          <h2>4) Данни за доставка с Еконт</h2>
+          <div class="row">
+            <div class="field">
+              <label for="name">Име и фамилия <span class="req">*</span></label>
+              <input id="name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Телефон <span class="req">*</span></label>
+              <input id="phone" required placeholder="08XXXXXXX" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="email">Имейл (по желание)</label>
+              <input id="email" type="email" placeholder="name@example.com" />
+            </div>
+            <div class="field">
+              <label for="city">Град <span class="req">*</span></label>
+              <input id="city" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="econt">Офис на Еконт или точен адрес <span class="req">*</span></label>
+            <input id="econt" required placeholder="Офис Еконт … или Адрес …" />
+          </div>
+          <div class="field">
+            <label for="note">Бележка към поръчката (по желание)</label>
+            <textarea id="note" rows="3" placeholder="Цвят/позиция на текста и др."></textarea>
+          </div>
+
+          <div class="summary" id="summaryBox" style="display:none"></div>
+
+          <div class="actions">
+            <button type="button" class="secondary" id="back3">Назад</button>
+            <button type="button" id="submitOrder">Изпрати поръчка по имейл</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint" style="margin-top:14px">С натискане на „Изпрати поръчка по имейл“ ще се отвори имейл приложението ви с попълнени детайли. Поръчките се получават на <strong>melindaterziyska@gmail.com</strong>.</p>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      cupType: null,
+      variantIndex: null,
+      wantText: 'no',
+      customText: '',
+    };
+
+    const steps = {
+      step1: document.getElementById('step1'),
+      step2: document.getElementById('step2'),
+      step3: document.getElementById('step3'),
+      step4: document.getElementById('step4'),
+    };
+
+    const btnToStep2 = document.getElementById('toStep2');
+    const btnToStep3 = document.getElementById('toStep3');
+    const btnToStep4 = document.getElementById('toStep4');
+    const btnBack1 = document.getElementById('back1');
+    const btnBack2 = document.getElementById('back2');
+    const btnBack3 = document.getElementById('back3');
+    const variantsGrid = document.getElementById('variantsGrid');
+    const summaryBox = document.getElementById('summaryBox');
+
+    btnToStep2.addEventListener('click', () => {
+      const selected = document.querySelector('input[name="cupType"]:checked');
+      if(!selected){
+        alert('Моля, изберете тип чаша.');
+        return;
+      }
+      state.cupType = selected.value;
+      renderVariants(state.cupType);
+      showStep(2);
+    });
+
+    btnBack1.addEventListener('click', ()=> showStep(1));
+
+    btnToStep3.addEventListener('click', ()=> showStep(3));
+
+    btnBack2 && btnBack2.addEventListener('click', ()=> showStep(2));
+
+    const wantTextRadios = document.querySelectorAll('input[name="wantText"]');
+    const textField = document.getElementById('textField');
+    const customText = document.getElementById('customText');
+    wantTextRadios.forEach(r=>{
+      r.addEventListener('change', ()=>{
+        state.wantText = r.value;
+        textField.style.display = (r.value === 'yes') ? 'block' : 'none';
+      });
+    });
+
+    btnToStep4.addEventListener('click', ()=> {
+      state.customText = customText.value.trim();
+      if(state.wantText === 'yes' && state.customText.length>30){
+        alert('Текстът е ограничен до 30 символа.');
+        return;
+      }
+      showStep(4);
+      buildSummary();
+    });
+
+    const submitBtn = document.getElementById('submitOrder');
+    submitBtn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const econt = document.getElementById('econt').value.trim();
+      const note = document.getElementById('note').value.trim();
+      if(!name || !phone || !city || !econt){
+        alert('Моля, попълнете задължителните полета.');
+        return;
+      }
+
+      const typeLabel = mapType(state.cupType);
+      const variant = (CATALOG[state.cupType]||[])[state.variantIndex] || { title: `Вариант ${state.variantIndex+1}`, src:'' };
+
+      const order = {
+        type: typeLabel,
+        variant: `${variant.title || ''}${variant.src? ` (изображение: ${variant.src})` : ''}`,
+        text: state.wantText === 'yes' ? (state.customText || '(няма въведен текст)') : 'Без персонален текст',
+        price: '50 лв (безплатна доставка с Еконт)',
+        name, phone, email, city, econt, note
+      };
+
+      const to = 'melindaterziyska@gmail.com';
+      const subject = encodeURIComponent(`Поръчка: гравирана чаша — ${order.type}`);
+      const body = encodeURIComponent(
+`Тип чаша: ${order.type}
+Вариант: ${order.variant}
+Персонален текст: ${order.text}
+Цена: ${order.price}
+
+Данни за доставка:
+Име: ${order.name}
+Телефон: ${order.phone}
+Имейл: ${order.email || '-'}
+Град: ${order.city}
+Еконт офис/Адрес: ${order.econt}
+Бележка: ${order.note || '-'}
+
+Съгласие: Потвърждавам поръчката и условията за безплатна доставка с Еконт.`);
+
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+
+    function showStep(n){
+      steps.step1.style.display = (n===1)?'block':'none';
+      steps.step2.style.display = (n===2)?'block':'none';
+      steps.step3.style.display = (n===3)?'block':'none';
+      steps.step4.style.display = (n===4)?'block':'none';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function mapType(v){
+      return {
+        vino: 'Чаша за вино',
+        double: 'Чаша за двойки',
+        voda: 'Чаша за вода',
+        whisky: 'Чаша за уиски',
+        vodka: 'Чаша за водка',
+        coffee: 'Чаша за кафе',
+      }[v] || v;
+    }
+
+    function renderVariants(type){
+      variantsGrid.innerHTML = '';
+      const list = (CATALOG[type] || []).slice(0,3);
+      list.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'variant';
+        card.tabIndex = 0;
+        card.addEventListener('click', ()=> selectVariant(idx, card));
+        card.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); selectVariant(idx, card); } });
+
+        const img = document.createElement('img');
+        img.alt = it.title || `Вариант ${idx+1}`;
+        if(it.src){ img.src = it.src; }
+        else{
+          const ph = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23f1f1f1'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-family='Arial' font-size='20'>Снимка ${idx+1}</text></svg>`)}`;
+          img.src = ph;
+        }
+
+        const cap = document.createElement('div');
+        cap.className = 'caption';
+        cap.textContent = it.title || `Вариант ${idx+1}`;
+
+        card.appendChild(img);
+        card.appendChild(cap);
+        variantsGrid.appendChild(card);
+      });
+
+      state.variantIndex = null;
+      btnToStep3.disabled = true;
+    }
+
+    function selectVariant(idx, card){
+      state.variantIndex = idx;
+      document.querySelectorAll('.variant').forEach(v=>v.classList.remove('selected'));
+      card.classList.add('selected');
+      btnToStep3.disabled = false;
+    }
+
+    function buildSummary(){
+      const type = mapType(state.cupType);
+      const v = (CATALOG[state.cupType]||[])[state.variantIndex];
+      const lines = [
+        `Избран продукт: <strong>${type}</strong>`,
+        `Вариант: <strong>${(v && v.title) ? v.title : `Вариант ${state.variantIndex+1}`}</strong>`,
+        `Персонален текст: <strong>${state.wantText==='yes' ? (state.customText||'(няма въведен текст)') : 'Без персонален текст'}</strong>`,
+        `Цена: <strong>50 лв</strong> <span class="badge">Безплатна доставка</span>`
+      ];
+      summaryBox.innerHTML = lines.map(l=>`<div>${l}</div>`).join('');
+      summaryBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
